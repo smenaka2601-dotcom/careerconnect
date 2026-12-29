@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CareerConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>CareerConnect Dashboard</h2>
+        <p>Welcome to your Dashboard!</p>
+
+        <div class="job-card">
+            <h3>Total Applications</h3>
+            <h2 id="totalApplications">0</h2>
+            <div class="job-card">
+    <h3>Available Jobs</h3>
+    <h2 id="totalJobs">2</h2>
+</div>
+<h3>My Applied Jobs</h3>
+<div id="dashboardApplications"></div>
+        </div>
+
+        <p>
+            <a href="index.html">Home</a>
+        </p>
+
+        <p>
+            <a href="my-applications.html">My Applications</a>
+        </p>
+    </div>
+
+    <script>
+        const applications = JSON.parse(
+            localStorage.getItem("applications") || "[]"
+        );
+
+        document.getElementById("totalApplications").textContent =
+            applications.length;
+            const dashboardList = document.getElementById("dashboardApplications");
+
+if (applications.length === 0) {
+    dashboardList.textContent = "No applications yet.";
+} else {
+    applications.forEach(function(app) {
+        const job = document.createElement("div");
+        job.className = "job-card";
+
+        const title = document.createElement("h3");
+        title.textContent = app.jobRole;
+
+        const name = document.createElement("p");
+        name.textContent = "Applicant: " + app.name;
+
+        job.append(title, name);
+        dashboardList.appendChild(job);
+    });
+}
+    </script>
+
+</body>
+</html>

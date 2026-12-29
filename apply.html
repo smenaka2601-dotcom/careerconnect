@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application - CareerConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Job Application Form</h2>
+        <p>Apply for your dream job!</p>
+
+        <form id="applyForm">
+            <input type="text" id="applicantName"
+                placeholder="Full Name" required>
+
+            <input type="email" id="applicantEmail"
+                placeholder="Email Address" required>
+
+            <input type="text" id="qualification"
+                placeholder="Qualification" required>
+            <label>Upload Your Resume:</label>
+            <input type="file" id="resume" accept=".pdf,.doc,.docx" required>
+            <input type="text" id="jobRole"
+                placeholder="Job Role" readonly required>
+
+            <button type="submit">Submit Application</button>
+        </form>
+
+        <p><a href="index.html">Back to Home</a></p>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const role = params.get("role");
+
+        document.getElementById("jobRole").value = role || "";
+        const editIndex = localStorage.getItem("editIndex");
+
+if (editIndex !== null) {
+    const applications = JSON.parse(
+        localStorage.getItem("applications") || "[]"
+    );
+
+    const app = applications[Number(editIndex)];
+
+    if (app) {
+        document.getElementById("applicantName").value = app.name;
+        document.getElementById("applicantEmail").value = app.email;
+        document.getElementById("qualification").value = app.qualification;
+        document.getElementById("jobRole").value = app.jobRole;
+    }
+}
+
+        document.getElementById("applyForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const application = {
+                name: document.getElementById("applicantName").value,
+                email: document.getElementById("applicantEmail").value,
+                qualification: document.getElementById("qualification").value,
+                resume: document.getElementById("resume").files[0]?.name || "",
+                jobRole: document.getElementById("jobRole").value,
+                date: new Date().toLocaleDateString()
+            };
+
+            let applications = JSON.parse(
+                localStorage.getItem("applications") || "[]"
+            );
+
+            if (editIndex !== null) {
+    const oldApplication = applications[Number(editIndex)];
+
+    if (!document.getElementById("resume").files[0]) {
+        application.resume = oldApplication.resume || "";
+    }
+
+    applications[Number(editIndex)] = application;
+    localStorage.removeItem("editIndex");
+
+} else {
+    applications.push(application);
+}
+            localStorage.setItem("applications", JSON.stringify(applications));
+
+            alert("Your application has been submitted successfully!");
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect - Job Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>CareerConnect</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Find Jobs</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="my-applications.html">My Applications</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+        <button onclick="window.location.href='login.html'">
+    Login
+</button>
+<button onclick="localStorage.removeItem('isLoggedIn'); window.location.href='login.html';">
+    Logout
+</button>
+    </header>
+    <main>
+    <section class="hero">
+        <h2>Find Your Dream Job</h2>
+        <p>Discover thousands of opportunities and build your future.</p>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search job title...">
+            <button id="searchBtn">Search Jobs</button>
+        </div>
+    </section>
+
+    <section class="categories">
+        <h2>Popular Categories</h2>
+
+        <div class="category-list">
+            <div class="category">💻 Web Development</div>
+            <div class="category">📊 Data Analytics</div>
+            <div class="category">🤖 Artificial Intelligence</div>
+            <div class="category">🎨 UI/UX Design</div>
+        </div>
+    </section>
+
+    <section class="jobs">
+        <h2>Latest Job Opportunities</h2>
+
+        <div class="job-card">
+            <h3>Frontend Developer</h3>
+            <p>ABC Technologies</p>
+            <p>Location: Chennai</p>
+            <button onclick="window.location.href='apply.html?role=Frontend%20Developer'">
+    Apply Now
+</button>
+        </div>
+
+        <div class="job-card">
+            <h3>Python Developer</h3>
+            <p>XYZ Solutions</p>
+            <p>Location: Bangalore</p>
+            <button onclick="window.location.href='apply.html?role=Python%20Developer'">
+    Apply Now
+</button>
+        </div>
+    </section>
+</main>
+  <footer>
+    <h3>CareerConnect</h3>
+    <p>Find your dream job and build your future.</p>
+    <p>Home | Find Jobs | About | Contact</p>
+    <p>© 2026 CareerConnect. All Rights Reserved.</p>
+</footer>  
+
+    <script src="script.js"></script>
+</body>
+</html>

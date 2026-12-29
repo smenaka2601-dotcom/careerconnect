@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications - CareerConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>My Applications</h2>
+        <div id="applicationList"></div>
+
+        <p><a href="index.html">Back to Home</a></p>
+    </div>
+
+    <script>
+        const applications = JSON.parse(
+            localStorage.getItem("applications") || "[]"
+        );
+
+        const list = document.getElementById("applicationList");
+
+        if (applications.length === 0) {
+            list.innerHTML = "<p>No applications submitted yet.</p>";
+        } else {
+            applications.forEach(function(app,index) {
+                const card = document.createElement("div");
+                card.className = "job-card";
+
+                const title = document.createElement("h3");
+                title.textContent = app.jobRole;
+
+                const name = document.createElement("p");
+                name.textContent = "Name: " + app.name;
+                const email = document.createElement("p");
+                email.textContent = "Email: " + app.email;
+
+                const qualification = document.createElement("p");
+                const resume = document.createElement("p");
+                resume.textContent = "Resume: " + (app.resume || "Not uploaded");
+                qualification.textContent = "Qualification: " + app.qualification;
+
+                const date = document.createElement("p");
+                date.textContent = "Applied Date: " + app.date;
+
+               card.append(title, name, email, qualification, resume, date);
+               const deleteBtn = document.createElement("button");
+           deleteBtn.textContent = "Delete Application";
+
+           deleteBtn.addEventListener("click", function() {
+              applications.splice(index, 1);
+              localStorage.setItem("applications", JSON.stringify(applications));
+              location.reload();
+});
+
+card.appendChild(deleteBtn);
+    const editBtn = document.createElement("button");
+editBtn.textContent = "Edit Application";
+
+editBtn.addEventListener("click", function() {
+    localStorage.setItem("editIndex", index);
+    window.location.href = "apply.html";
+});
+
+card.appendChild(editBtn);
+                list.appendChild(card);
+            });
+        }
+    </script>
+
+</body>
+</html>

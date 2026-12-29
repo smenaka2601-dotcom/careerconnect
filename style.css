@@ -1,0 +1,166 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f8ff;
+    color: #26334d;
+}
+
+header {
+    background: #1266d4;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header nav {
+    display: flex;
+    gap: 25px;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+}
+
+header button,
+.search-box button,
+.job-card button {
+    background: #159ce5;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: #e8f2ff;
+}
+
+.hero h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+    color: #1555a5;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.search-box input {
+    width: 350px;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.categories,
+.jobs {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.categories h2,
+.jobs h2 {
+    margin-bottom: 30px;
+    color: #1555a5;
+}
+
+.category-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.category {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.job-card {
+    background: white;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 450px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px #00000012;
+}
+
+.job-card h3 {
+    color: #1555a5;
+    margin-bottom: 10px;
+}
+
+.job-card p {
+    margin: 8px 0;
+}
+
+button:hover {
+    background: #084da8;
+}
+.login-container {
+    width: 350px;
+    margin: 100px auto;
+    padding: 30px;
+    text-align: center;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.login-container h2 {
+    color: #007bff;
+}
+
+.login-container input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.login-container button {
+    width: 95%;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .job-card,
+    .login-container {
+        width: 90%;
+        margin: 15px auto;
+    }
+
+    input,
+    button {
+        max-width: 100%;
+    }
+}
